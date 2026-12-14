@@ -228,12 +228,12 @@ render_json() {
   have jq || die "jq required for --format json"
 
   local disks inodes
-  disks=$(for row in "${DISK_ROWS[@]:-}"; do
+  disks=$(for row in "${DISK_ROWS[@]}"; do
             IFS='|' read -r m p a <<< "$row"
             jq -n --arg m "$m" --argjson p "$p" --arg a "$a" \
                   '{mount:$m, used_pct:$p, available:$a}'
           done | jq -s '.')
-  inodes=$(for row in "${INODE_ROWS[@]:-}"; do
+  inodes=$(for row in "${INODE_ROWS[@]}"; do
              IFS='|' read -r m p <<< "$row"
              jq -n --arg m "$m" --argjson p "$p" '{mount:$m, used_pct:$p}'
            done | jq -s '.')
